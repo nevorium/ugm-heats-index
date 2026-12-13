@@ -16,6 +16,7 @@ import {
 import { createRegionManager } from './regions.js';
 import { mountApp } from './ui.js';
 import { fmtNum, fmtLatLng } from './format.js';
+import { mountAssistant } from './assistant.js';
 
 const DEFAULT_OPACITY = 0.7;
 const PIXELATED_ZOOM = 14; // di atas zoom ini tepi piksel 30 m digambar tegas
@@ -165,8 +166,10 @@ function rowsFor(values) {
   });
 }
 
+let lastObservation = null;
 function pointInfo(lat, lng, title = 'Titik pada peta', subtitle = 'Nilai piksel raster di lokasi kursor') {
   const values = Object.fromEntries(layers.map(layer => [layer.id, sample(layer, lat, lng)]));
+  lastObservation = { kind: 'point', name: title, lat, lng, values };
   return {
     kind: 'point',
     overline: 'DATA DI LOKASI',
@@ -181,6 +184,7 @@ function pointInfo(lat, lng, title = 'Titik pada peta', subtitle = 'Nilai piksel
 
 function regionInfo(shape) {
   const stats = regions.getStats(shape);
+  lastObservation = { kind: 'region', name: shape.feature.properties.name, statistics: stats };
   const means = Object.fromEntries(layers.map(layer => [layer.id, stats.layers[layer.id]?.mean ?? null]));
   return {
     kind: 'region',
@@ -384,3 +388,5 @@ els.reset.addEventListener('click', () => map.flyToBounds(extent, { padding: [30
 
 map.fitBounds(extent, { padding: [30, 30] });
 syncZoomClass();
+
+mountAssistant({ map, layers, layerState, regions, getObservation: () => lastObservation });

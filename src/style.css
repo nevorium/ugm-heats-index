@@ -258,3 +258,29 @@ h1 em { color: #719a75; font-weight: normal; }
   .place-info b { font-size: 10px; }
   .place-info small { font-size: 9px; }
 }
+
+/* Asisten AI: kontrol tambahan tanpa mengubah tata letak peta yang ada. */
+.assistant-trigger { position: absolute; z-index: 501; left: 25px; bottom: 68px; border: 0; border-radius: 7px; padding: 11px 15px; background: #315e45; color: white; font-size: 11px; font-weight: 700; box-shadow: 0 4px 18px #233b2a35; }
+.assistant-panel { position: absolute; z-index: 1000; right: 25px; top: 25px; bottom: 25px; width: min(390px, calc(100% - 32px)); display: flex; flex-direction: column; background: #fff; border: 1px solid #e1eae0; border-radius: 10px; box-shadow: 0 10px 45px #1d362b3d; overflow: hidden; }
+.assistant-panel[hidden], .assistant-panel [hidden] { display: none; }
+.assistant-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 19px; border-bottom: 1px solid #edf1eb; }
+.assistant-header h2 { font: normal 20px 'DM Serif Display', Georgia, serif; margin: 5px 0 0; }
+.assistant-close { border: 0; background: #f1f5ef; border-radius: 5px; color: #5c7563; font-size: 22px; width: 30px; height: 30px; }
+.assistant-settings, .assistant-context { padding: 10px 19px; border-bottom: 1px solid #edf1eb; font-size: 11px; color: #536e5a; }
+.assistant-settings { overflow-y: auto; max-height: 42%; flex-shrink: 0; }
+.assistant-settings summary { font-weight: 700; cursor: pointer; }
+.assistant-settings label, .assistant-context label { display: block; font-size: 10px; font-weight: 700; margin-top: 9px; }
+.assistant-settings label span { font-weight: 400; color: #96a397; }
+.assistant-settings input, .assistant-settings select, .assistant-context select { display: block; width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #dfe8de; border-radius: 5px; background: white; color: #354c3c; font: inherit; }
+.assistant-settings p, .assistant-context p { font-size: 9px; line-height: 1.5; color: #758a7a; margin: 8px 0 0; }
+.assistant-messages { padding: 16px; flex: 1; min-height: 60px; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+.assistant-message { font-size: 11px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; padding: 10px 12px; border-radius: 8px; max-width: 94%; }
+.assistant-message.bot { background: #f1f5ef; color: #435c4b; align-self: flex-start; }
+.assistant-message.user { background: #315e45; color: white; align-self: flex-end; }
+.assistant-form { padding: 12px 16px; border-top: 1px solid #edf1eb; }
+.assistant-form textarea { width: 100%; resize: vertical; border: 1px solid #dfe8de; border-radius: 6px; padding: 10px; font: 11px 'DM Sans', sans-serif; color: #334b3b; }
+.assistant-form > div { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.assistant-form small { color: #829487; font-size: 9px; }
+.assistant-form button { background: #315e45; border: 0; color: white; border-radius: 5px; padding: 8px 14px; font-size: 11px; font-weight: 700; }
+.assistant-form button:disabled { opacity: .55; }
+@media (max-width: 800px) { .assistant-panel { right: 16px; top: 16px; bottom: 16px; } .assistant-trigger { left: 16px; bottom: 60px; } }

@@ -84,3 +84,9 @@ Region bisa dipilih (klik di peta atau di daftar), diubah namanya, dihapus, dan 
 | `src/ui.js` | Sidebar, legenda, panel info, dialog nama |
 | `src/format.js` | Pemformatan angka dan koordinat |
 | `scripts/check-rasters.mjs` | Uji logika di atas file TIFF asli |
+
+## Asisten AI
+
+Buka **Tanya AI** di peta dan pilih Gemini atau endpoint custom yang kompatibel dengan OpenAI Chat Completions. Masukkan model dan API key; untuk endpoint custom masukkan URL lengkap (HTTPS, atau HTTP localhost untuk pengembangan). Endpoint harus mendukung CORS dari origin aplikasi. Kunci hanya disimpan dalam memori halaman dan dikirim langsung dari browser ke penyedia, bukan disimpan dalam repository atau localStorage. Jangan gunakan kunci bersama pada perangkat publik.
+
+Saat mengirim, pertanyaan, riwayat chat, statistik raster Oktober, lapisan aktif, pengamatan terakhir dan statistik region yang dipilih dikirim ke penyedia. Pilih **Tanpa region** jika tidak ingin mengirim daftar statistik region; pengamatan terakhir tetap disertakan. Statistik region menggunakan pusat piksel valid dan jumlah piksel dapat berbeda per raster. Jangan kirim data sensitif ke penyedia yang tidak dipercaya. Jawaban AI dapat keliru; LST bukan suhu udara dan indeks bukan klasifikasi lahan tervalidasi.
